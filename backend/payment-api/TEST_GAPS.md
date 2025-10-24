@@ -3,27 +3,35 @@
 **Base path**: `/api/payments` (port 3001)
 
 ### Endpoints lacking tests
+- GET `/health`
+
+### Endpoints covered by tests
 - POST `/api/payments`
 - GET `/api/payments/:id`
 - GET `/api/payments/user/:userId`
-- GET `/health`
 
-### Uncovered functionality
+### Remaining gaps in functionality coverage
 - Controller (`paymentController`)
-  - `processPayment`: returns 400 when `userId|amount|paymentMethod` are missing; 500 error path.
-  - `getPayment`: returns 404 when payment not found; 500 error path.
-  - `getUserPayments`: 500 error path.
+  - None critical for covered endpoints (400/404/500 branches are exercised).
 - Service (`paymentService`)
-  - `processPayment`: DB insert success/failure; 90% success vs 10% failure branch; calls to Transaction API and Notification API (success, 4xx/5xx, timeout); logging of downstream failures.
-  - `getPaymentById`: not-found behavior.
-  - `getUserPayments`: empty result handling; ordering by `created_at DESC`.
+  - Downstream call timeout semantics vs generic failure (tests currently use generic rejection).
+  - `getUserPayments` ordering by `created_at DESC` not explicitly asserted.
 
-### Edge cases to cover
-- Invalid inputs: negative/zero or non-numeric `amount`; missing/unsupported `currency`; missing `paymentMethod`.
-- Random failure path where `status === "failed"`.
-- Duplicate transactions: repeated payment submissions causing duplicate transaction records; idempotency handling for retries.
-- Downstream services (Transaction/Notification) unreachable, 4xx/5xx responses, and timeouts.
-- Database errors: connectivity, constraint violations.
-- Invalid or non-existent `id`; very large user histories (no pagination).
+### Covered edge cases (tests added)
+- Missing required fields: `userId|amount|paymentMethod` (400).
+- Random failure branch where `status === "failed"`.
+- Downstream services (Transaction/Notification) failures as rejections; service continues and logs.
+- Database errors on insert/select (500 paths).
+- Invalid/non-numeric/negative `amount` currently accepted (documents lack of validation).
+- Unsupported `currency` value passes through (documents lack of validation).
+- Duplicate submissions create separate records (no idempotency).
+- Invalid `id` format treated as not found (404).
+- Empty and large user payment histories.
+
+### Remaining edge cases to consider
+- Explicit timeout handling for downstream calls (distinct from generic failure).
+- Explicit assertion of ordering by `created_at DESC` for user payments.
+- Idempotency strategy for duplicate submissions (design/implementation, then tests).
+- Pagination for user payment history (if/when added).
 
 
