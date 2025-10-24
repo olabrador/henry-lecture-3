@@ -9,11 +9,11 @@ TRUNCATE TABLE notifications, transactions, payments, users CASCADE;
 -- Insert test users
 -- Note: Passwords are hashed versions of 'password123'
 INSERT INTO users (id, email, password, first_name, last_name, balance) VALUES
-('a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d', 'john.doe@example.com', '$2a$10$rXVCJKJR3KjJKJPJPJPJP.FhRQr3kJPJPJPJPJPJPJPJPJPJPJPJP', 'John', 'Doe', 5000.00),
-('b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e', 'jane.smith@example.com', '$2a$10$rXVCJKJR3KjJKJPJPJPJP.FhRQr3kJPJPJPJPJPJPJPJPJPJPJPJP', 'Jane', 'Smith', 7500.50),
-('c3d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e7f', 'mike.johnson@example.com', '$2a$10$rXVCJKJR3KjJKJPJPJPJP.FhRQr3kJPJPJPJPJPJPJPJPJPJPJPJP', 'Mike', 'Johnson', 3200.75),
-('d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8a', 'sarah.williams@example.com', '$2a$10$rXVCJKJR3KjJKJPJPJPJP.FhRQr3kJPJPJPJPJPJPJPJPJPJPJPJP', 'Sarah', 'Williams', 10000.00),
-('e5f6a7b8-c9d0-4e1f-2a3b-4c5d6e7f8a9b', 'david.brown@example.com', '$2a$10$rXVCJKJR3KjJKJPJPJPJP.FhRQr3kJPJPJPJPJPJPJPJPJPJPJPJP', 'David', 'Brown', 1500.25);
+('a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d', 'john.doe@example.com', '$2a$10$XgwffuOWAKOVwGPpfWdMZecpvNIEI6p5PIzEC1qAd6jMocsthPZba', 'John', 'Doe', 5000.00),
+('b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e', 'jane.smith@example.com', '$2a$10$XgwffuOWAKOVwGPpfWdMZecpvNIEI6p5PIzEC1qAd6jMocsthPZba', 'Jane', 'Smith', 7500.50),
+('c3d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e7f', 'mike.johnson@example.com', '$2a$10$XgwffuOWAKOVwGPpfWdMZecpvNIEI6p5PIzEC1qAd6jMocsthPZba', 'Mike', 'Johnson', 3200.75),
+('d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8a', 'sarah.williams@example.com', '$2a$10$XgwffuOWAKOVwGPpfWdMZecpvNIEI6p5PIzEC1qAd6jMocsthPZba', 'Sarah', 'Williams', 10000.00),
+('e5f6a7b8-c9d0-4e1f-2a3b-4c5d6e7f8a9b', 'david.brown@example.com', '$2a$10$XgwffuOWAKOVwGPpfWdMZecpvNIEI6p5PIzEC1qAd6jMocsthPZba', 'David', 'Brown', 1500.25);
 
 -- Insert test payments
 INSERT INTO payments (id, user_id, amount, currency, payment_method, status, description, created_at) VALUES
