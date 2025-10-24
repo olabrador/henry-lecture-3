@@ -1,11 +1,27 @@
 const paymentService = require("../services/paymentService");
+const { get: idemGet, set: idemSet, stableStringify } = require("../utils/idempotencyStore");
 
 const processPayment = async (req, res) => {
   try {
+    const idemKey = req.header("Idempotency-Key");
+    if (!idemKey) {
+      return res.status(400).json({ error: "Idempotency-Key header is required" });
+    }
+
     const { userId, amount, currency, paymentMethod, description } = req.body;
 
     if (!userId || !amount || !paymentMethod) {
       return res.status(400).json({ error: "Missing required fields" });
+    }
+
+    const payloadFingerprint = stableStringify({ userId, amount, currency: currency || "USD", paymentMethod, description: description || "" });
+    const existing = idemGet(idemKey);
+    if (existing) {
+      if (existing.fingerprint !== payloadFingerprint) {
+        return res.status(409).json({ error: "Idempotency conflict: payload mismatch for key" });
+      }
+      // Return cached response status and body; do not re-trigger side effects
+      return res.status(existing.status).json(existing.body);
     }
 
     const payment = await paymentService.processPayment({
@@ -15,6 +31,9 @@ const processPayment = async (req, res) => {
       paymentMethod,
       description,
     });
+
+    // Cache successful response (treat both completed/failed statuses as success responses for idempotency)
+    idemSet(idemKey, { status: 201, body: payment, fingerprint: payloadFingerprint });
 
     res.status(201).json(payment);
   } catch (error) {
