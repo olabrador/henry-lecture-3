@@ -11,12 +11,11 @@
     "frontend"
   ],
   "scripts": {
-    "install:all": "npm install && cd backend/payment-api && npm install && cd ../user-api && npm install && cd ../transaction-api && npm install && cd ../notification-api && npm install && cd ../../frontend && npm install",
-    "dev:payment": "cd backend/payment-api && npm run dev",
-    "dev:user": "cd backend/user-api && npm run dev",
-    "dev:transaction": "cd backend/transaction-api && npm run dev",
-    "dev:notification": "cd backend/notification-api && npm run dev",
-    "dev:frontend": "cd frontend && npm start",
+    "dev:payment": "npm run dev --workspace=backend/payment-api",
+    "dev:user": "npm run dev --workspace=backend/user-api",
+    "dev:transaction": "npm run dev --workspace=backend/transaction-api",
+    "dev:notification": "npm run dev --workspace=backend/notification-api",
+    "dev:frontend": "npm start --workspace=frontend",
     "test": "npm run test --workspaces -- --watchAll=false",
     "test:watch": "npm run test --workspaces",
     "test:backend": "npm run test --workspace=backend/payment-api --workspace=backend/user-api --workspace=backend/transaction-api --workspace=backend/notification-api",

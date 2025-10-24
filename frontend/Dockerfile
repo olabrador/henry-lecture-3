@@ -2,11 +2,14 @@ FROM node:18-alpine as build
 
 WORKDIR /app
 
-COPY package*.json ./
+# Copy ONLY the service's package.json and the root package-lock.json
+COPY frontend/package*.json ./
+COPY package-lock.json ./
 
-RUN npm ci
+RUN npm install
 
-COPY . .
+# Copy only the frontend code
+COPY frontend/ ./
 
 RUN npm run build
 
@@ -14,7 +17,7 @@ FROM nginx:alpine
 
 COPY --from=build /app/build /usr/share/nginx/html
 
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY frontend/nginx.conf /etc/nginx/conf.d/default.conf
 
 EXPOSE 3000
 

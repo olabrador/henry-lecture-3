@@ -2,11 +2,14 @@ FROM node:18-alpine
 
 WORKDIR /app
 
-COPY package*.json ./
+# Copy ONLY the service's package.json and the root package-lock.json
+COPY backend/transaction-api/package*.json ./
+COPY package-lock.json ./
 
 RUN npm ci --only=production
 
-COPY . .
+# Copy the service code
+COPY backend/transaction-api/ ./
 
 EXPOSE 3003
 

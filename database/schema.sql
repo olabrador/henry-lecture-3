@@ -1,6 +1,3 @@
--- Create database
-CREATE DATABASE IF NOT EXISTS payment_platform;
-
 \c payment_platform;
 
 -- Enable UUID extension
