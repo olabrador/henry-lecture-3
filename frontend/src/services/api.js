@@ -39,6 +39,8 @@ export const getUserPayments = (userId) =>
 export const getUserTransactions = (userId) =>
   transactionApi.get(`/transactions/user/${userId}`);
 export const getAllTransactions = () => transactionApi.get("/transactions");
+export const getTransaction = (transactionId) =>
+  transactionApi.get(`/transactions/${transactionId}`);
 
 // Notification API
 export const getUserNotifications = (userId, unreadOnly = false) =>

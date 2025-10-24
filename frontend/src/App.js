@@ -10,6 +10,7 @@ import Register from "./components/Register";
 import Dashboard from "./components/Dashboard";
 import PaymentForm from "./components/PaymentForm";
 import Transactions from "./components/Transactions";
+import TransactionDetails from "./components/TransactionDetails";
 import Notifications from "./components/Notifications";
 import "./App.css";
 
@@ -92,6 +93,16 @@ function App() {
             element={
               user ? (
                 <Transactions user={user} onLogout={handleLogout} />
+              ) : (
+                <Navigate to="/login" />
+              )
+            }
+          />
+          <Route
+            path="/transactions/:id"
+            element={
+              user ? (
+                <TransactionDetails user={user} onLogout={handleLogout} />
               ) : (
                 <Navigate to="/login" />
               )

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { getUserTransactions } from "../services/api";
 import Navigation from "./Navigation";
 import "./Transactions.css";
+import { Link } from "react-router-dom";
 
 function Transactions({ user, onLogout }) {
   const [transactions, setTransactions] = useState([]);
@@ -72,7 +73,12 @@ function Transactions({ user, onLogout }) {
         ) : (
           <div className="transactions-list">
             {transactions.map((transaction) => (
-              <div key={transaction.id} className="transaction-card">
+              <Link
+                key={transaction.id}
+                to={`/transactions/${transaction.id}`}
+                className="transaction-card"
+                style={{ textDecoration: "none", color: "inherit" }}
+              >
                 <div className="transaction-icon">
                   {getTypeIcon(transaction.type)}
                 </div>
@@ -97,7 +103,7 @@ function Transactions({ user, onLogout }) {
                     {transaction.status}
                   </span>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         )}
