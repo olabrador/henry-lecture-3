@@ -1,0 +1,30 @@
+{
+  "name": "payment-platform",
+  "version": "1.0.0",
+  "description": "Payment processing platform with microservices architecture",
+  "private": true,
+  "workspaces": [
+    "backend/payment-api",
+    "backend/user-api",
+    "backend/transaction-api",
+    "backend/notification-api",
+    "frontend"
+  ],
+  "scripts": {
+    "install:all": "npm install && cd backend/payment-api && npm install && cd ../user-api && npm install && cd ../transaction-api && npm install && cd ../notification-api && npm install && cd ../../frontend && npm install",
+    "dev:payment": "cd backend/payment-api && npm run dev",
+    "dev:user": "cd backend/user-api && npm run dev",
+    "dev:transaction": "cd backend/transaction-api && npm run dev",
+    "dev:notification": "cd backend/notification-api && npm run dev",
+    "dev:frontend": "cd frontend && npm start",
+    "test": "npm run test --workspaces -- --watchAll=false",
+    "test:watch": "npm run test --workspaces",
+    "test:backend": "npm run test --workspace=backend/payment-api --workspace=backend/user-api --workspace=backend/transaction-api --workspace=backend/notification-api",
+    "test:frontend": "npm run test --workspace=frontend",
+    "build": "npm run build --workspaces",
+    "start:all": "concurrently \"npm run dev:payment\" \"npm run dev:user\" \"npm run dev:transaction\" \"npm run dev:notification\" \"npm run dev:frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
